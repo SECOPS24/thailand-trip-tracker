@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thailand Trip Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Thailand Trip Tracker</h1>
+    <p class="sub">Itinerary, spending and packing in one place. Saved in this browser only.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="h-itin">
+      <h2 id="h-itin">Itinerary</h2>
+      <form id="stop-form" autocomplete="off">
+        <label>Date <input type="date" name="date" required></label>
+        <label>City <select name="city" id="city-select" required></select></label>
+        <label>Activity <input type="text" name="activity" maxlength="120" required></label>
+        <button type="submit">Add stop</button>
+      </form>
+      <ul id="stop-list" class="list"></ul>
+    </section>
+
+    <section aria-labelledby="h-exp">
+      <h2 id="h-exp">Expenses</h2>
+      <form id="rate-form" autocomplete="off">
+        <label>THB per 1 USD <input type="number" name="rate" min="1" max="1000" step="0.01" required></label>
+        <button type="submit">Set rate</button>
+      </form>
+      <form id="expense-form" autocomplete="off">
+        <label>Date <input type="date" name="date" required></label>
+        <label>What <input type="text" name="label" maxlength="120" required></label>
+        <label>Category <select name="category" id="category-select" required></select></label>
+        <label>Amount (THB) <input type="number" name="amount" min="0.01" max="100000000" step="0.01" required></label>
+        <button type="submit">Add expense</button>
+      </form>
+      <p id="totals" class="totals" aria-live="polite"></p>
+      <ul id="category-totals" class="chips"></ul>
+      <ul id="expense-list" class="list"></ul>
+    </section>
+
+    <section aria-labelledby="h-pack">
+      <h2 id="h-pack">Packing list</h2>
+      <form id="pack-form" autocomplete="off">
+        <label>Item <input type="text" name="name" maxlength="120" required></label>
+        <button type="submit">Add item</button>
+      </form>
+      <p id="pack-progress" aria-live="polite"></p>
+      <ul id="pack-list" class="list"></ul>
+    </section>
+
+    <section aria-labelledby="h-notes">
+      <h2 id="h-notes">Notes</h2>
+      <label class="block">Visas, bookings, reminders
+        <textarea id="notes" maxlength="1000" rows="4"></textarea>
+      </label>
+    </section>
+  </main>
+
+  <p id="status" role="status" class="status"></p>
+</body>
+</html>
